@@ -1,0 +1,106 @@
+Hi! You would like to add and contribute a molecule to the database then this is the tutorial for you. In this tutorial we are going to add dithiolane to the MIR. For this tutorial please create a branch and an issue for your molecule and submit as a pull request (PR) when complete. 
+
+![image](https://github.com/user-attachments/assets/ac666ff6-c52d-4661-85ba-fddf40c0dcf0)
+
+#### Step 1: Determine Functional Group Classification
+
+The first would be to head into the "Molecular Interaction Rules" directory where all the molecular coordinate information is. 
+
+<img width="1379" alt="Screenshot 2025-03-17 at 10 10 32 AM" src="https://github.com/user-attachments/assets/0197116a-fd6a-4db8-9597-079a6dccc08d" />
+
+The first classifier is whether the molecule you want to add is an `ion` or a `molecule`. For dithiolane it is a molecule. 
+
+<img width="1110" alt="Screenshot 2025-03-17 at 10 10 40 AM" src="https://github.com/user-attachments/assets/5237c7de-7a8d-4592-a9f3-de3b57af95dd" />
+
+The second classifier is whether it is aromatic. Since dithiolane is not we go into the non-aromatics. 
+
+<img width="1116" alt="Screenshot 2025-03-17 at 10 10 50 AM" src="https://github.com/user-attachments/assets/aac2613a-3985-41d6-a608-3cac75159b1b" />
+
+The last classifier is the functional group classification which for this particular is the organosulfur based compounds:
+
+<img width="1107" alt="Screenshot 2025-03-17 at 10 10 57 AM" src="https://github.com/user-attachments/assets/3184394d-4003-4856-afc1-0e8de18901b1" />
+
+With the file directory looking like this:
+
+<img width="1114" alt="Screenshot 2025-03-17 at 10 11 03 AM" src="https://github.com/user-attachments/assets/21bb471a-f53b-461c-b9d5-f7990442992d" />
+
+#### Step 2: Add the Molecule
+
+Create a file called `dithiolane.py` and fill the contents with this:
+
+```python
+#!/usr/bin/env python3
+#
+# Lennard-Jones-Drill-2: Dithiolane
+# ---------------------------------
+
+# Imports
+# -------
+
+import textwrap
+
+class Dithiolane(object):
+
+    def __init__(self):
+
+        self.resi_name = 'MESH'
+
+    def get_monomer_a_species(self):
+
+        '''
+
+        Get the Monomer A Species
+
+        '''
+
+        monomer_a_species = {
+        }
+
+        return monomer_a_species
+
+    def get_monomer_a(self):
+
+        zmatrix = '''\
+        '''
+
+        atom_name = [
+        ]
+
+        return textwrap.dedent(zmatrix), atom_name
+
+    def get_monomer_b_species(self):
+
+        monomer_b_species = {
+        }
+
+        return monomer_b_species
+
+    def get_monomer_b(self):
+
+        zmatrix = '''\
+        '''
+
+        atom_name = [
+        ]
+
+        return textwrap.dedent(zmatrix), atom_name
+```
+
+Where the `z-matrix` and the atom names are generated. Commit your file and save the changes.
+
+#### Step 3: Register the Molecule in the Database
+
+In `molecular_database.py` and `molecular_interaction_rules/__init__.py`, add this line in the organosulfur section:
+
+```
+from molecular_interaction_rules.molecules.non_aromatic.organosulfur.dithiolane import Dithiolane
+```
+
+#### Step 4: Create a Pull Request with your molecule and it's that simple :)
+
+Add `anmolecule`, `mackerell`, or `sulstice` as reviewers for your PR to perform testing and for quality assurance. 
+
+<img width="1389" alt="Screenshot 2025-03-17 at 10 24 43 AM" src="https://github.com/user-attachments/assets/a7ac2feb-d754-4061-9f64-b1e3fde33a95" />
+
+
+
