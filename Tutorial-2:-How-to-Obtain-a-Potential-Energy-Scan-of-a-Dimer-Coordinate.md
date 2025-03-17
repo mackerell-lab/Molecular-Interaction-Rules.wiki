@@ -1,6 +1,6 @@
 Hello!
 
-In this tutorial you will learn how you can use the `MIR` package to perform a potential energy scan (PES) with `psi4`. Lets take our example of benzene pi-stack interaction using Hartree-Fock (HF)
+In this tutorial you will learn how you can use the `MIR` package to perform a potential energy scan (PES) with `psi4`. Lets take our example of benzene pi-stack interaction using Hartree-Fock (HF).
 
 #### Step 1: Obtain the dimer z-matrix
 
