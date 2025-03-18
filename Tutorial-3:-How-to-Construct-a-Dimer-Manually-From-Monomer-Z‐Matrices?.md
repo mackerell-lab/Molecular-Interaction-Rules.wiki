@@ -4,7 +4,7 @@ In this tutorial, we will demonstrate how to go from a pair of monomers to a dim
 
 For the first monomer bromobenzene, our goal is to mark the bromine with a virtual atom to mark the site point of interaction.
 
-![image](https://github.com/user-attachments/assets/8a5f5ed5-b367-4c7f-81c8-30bdac091250)
+![image](https://github.com/user-attachments/assets/2f4726fd-254f-4656-a82f-3b2500751cd0)
 
 We modify the z-matrix by having the first atom be the site and a virtual atom that is placed at the end of the z-matrix. The virtual atom has a distance of 1.0 Angstroms and placed out of plane of the molecule. 
 
