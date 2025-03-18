@@ -4,7 +4,7 @@ In this tutorial, we will demonstrate how to go from a pair of monomers to a dim
 
 For the first monomer bromobenzene, our goal is to mark the bromine with a virtual atom to mark the site point of interaction.
 
-![Untitled Document-1](https://github.com/user-attachments/assets/f68f258c-a4fc-4432-a4ed-ceca329242d2)
+![image](https://github.com/user-attachments/assets/8a5f5ed5-b367-4c7f-81c8-30bdac091250)
 
 We modify the z-matrix by having the first atom be the site and a virtual atom that is placed at the end of the z-matrix. The virtual atom has a distance of 1.0 Angstroms and placed out of plane of the molecule. 
 
@@ -69,7 +69,7 @@ X21 H21 1.0000 C22   90.0000   C21  180.0000
 
 #### Combining Z-Matrices Together
 
-Next step is to follow a Rule 3 from as listed in the paper between a hetereoatom and a hydrogen. 
+Next step is to follow a Rule 3 from as listed in the paper between a hetereoatom and a hydrogen. Where the `:#` atoms are numbered based on the 3-atoms of the Monomer A. 
 
 
 ```python
@@ -104,4 +104,4 @@ X21 H21 1.0000 C22   90.0000   C21  180.0000
 0 1
 ```
 
-And voila you have successfully made a dimer z-matrix by manipulating the coordinates. 
+And voila you have successfully made a dimer z-matrix by manipulating the coordinates which you can use to perform various PES.
