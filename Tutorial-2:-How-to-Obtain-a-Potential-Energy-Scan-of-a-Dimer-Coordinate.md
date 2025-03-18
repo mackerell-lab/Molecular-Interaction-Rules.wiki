@@ -4,7 +4,7 @@ In this tutorial you will learn how you can use the `MIR` package to perform a p
 
 #### Step 1: Obtain the dimer z-matrix
 
-```
+```python
 from molecular_interaction_rules import MoleculerDatabase
 
 molecules = MoleculerDatabase()
@@ -15,7 +15,7 @@ print (benzene_dimer)
 
 The output: 
 
-```
+```python
 X11
 C11  X11  1.3940
 C12  C11  1.3774 X11   60.0000
@@ -53,7 +53,7 @@ We will be using `psi4` to perform the PES scan of the dimer interaction as they
 
 In summary, the code takes the energy of the dimer - the energy of the monomers.
 
-```
+```python
 import psi4
 import numpy as np
 
