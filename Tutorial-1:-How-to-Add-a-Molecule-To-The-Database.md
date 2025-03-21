@@ -2,7 +2,39 @@ Hi! You would like to add and contribute a molecule to the database then this is
 
 ![image](https://github.com/user-attachments/assets/ac666ff6-c52d-4661-85ba-fddf40c0dcf0)
 
-#### Step 1: Determine Functional Group Classification
+#### Step 1: Smiles to Z-Matrix
+
+Head to the https://github.com/wutobias/r2z repository to generate a Z-Matrix from an RDKit Molecule and then optimize the z-matrix with the psi4 package. 
+
+```python
+
+import psi4
+
+def optimizer(zmatrix, name):
+
+    universe = psi4.geometry(zmatrix)
+    universe.update_geometry()
+
+    psi4.core.set_output_file('%s.out' % name, False)
+
+    try:
+        psi4.optimize(
+            'mp2/aug-cc-pvdz',
+            molecule=universe
+        )
+    except:
+        psi4.optimize(
+            'hf/6-31g*',
+            molecule=universe
+        )
+    universe.update_geometry()
+    universe.print_in_input_format()
+
+optimize(zmatrix, 'dithiolane')
+
+```
+
+#### Step 2: Determine Functional Group Classification
 
 The first would be to head into the "Molecular Interaction Rules" directory where all the molecular coordinate information is. 
 
@@ -24,7 +56,7 @@ With the file directory looking like this:
 
 <img width="1114" alt="Screenshot 2025-03-17 at 10 11 03 AM" src="https://github.com/user-attachments/assets/21bb471a-f53b-461c-b9d5-f7990442992d" />
 
-#### Step 2: Add the Molecule
+#### Step 3: Add the Molecule
 
 Create a file called `dithiolane.py` and fill the contents with this:
 
@@ -88,7 +120,7 @@ class Dithiolane(object):
 
 Where the `z-matrix` and the atom names are generated. Commit your file and save the changes.
 
-#### Step 3: Register the Molecule in the Database
+#### Step 4: Register the Molecule in the Database
 
 In `molecular_database.py` and `molecular_interaction_rules/__init__.py`, add this line in the organosulfur section:
 
@@ -96,7 +128,7 @@ In `molecular_database.py` and `molecular_interaction_rules/__init__.py`, add th
 from molecular_interaction_rules.molecules.non_aromatic.organosulfur.dithiolane import Dithiolane
 ```
 
-#### Step 4: Create a Pull Request with your molecule and it's that simple :)
+#### Step 5: Create a Pull Request with your molecule and it's that simple :)
 
 Add `anmolecule`, `mackerell`, or `sulstice` as reviewers for your PR to perform testing and for quality assurance. 
 
