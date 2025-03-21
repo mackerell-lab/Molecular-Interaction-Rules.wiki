@@ -6,7 +6,7 @@ For the first monomer bromobenzene, our goal is to mark the bromine with a virtu
 
 ![image](https://github.com/user-attachments/assets/2f4726fd-254f-4656-a82f-3b2500751cd0)
 
-We modify the z-matrix by having the first atom be the site and a virtual atom that is placed at the end of the z-matrix. The virtual atom has a distance of 1.0 Angstroms and placed out of plane of the molecule. 
+We modify the z-matrix by having the first atom be the site and a virtual atom that is placed at the end of the z-matrix. The virtual atom has a distance of 1.0 Angstroms and placed out of plane of the molecule. To make it visually easier you can replace `X11` with `SE11` temporarily to see the placement of the virtual atom. 
 
 Bromobenzene
 
@@ -23,9 +23,11 @@ H12  C14  1.0756   C13  120.0000   C12  -180.0000
 H13  C15  1.0756   C14  120.0000   C13   180.0000
 H14  C16  1.0756   C11  120.0000   BR11    -0.0000
 H15  C12  1.0756   C11  120.0000   BR11     0.0000
-X11  BR11  1.0000   C11   90.0000   C12   180.0000
+X11  BR11  1.0000   C11   90.0000   C12     0.0000
 0 1
 ```
+
+<img width="392" alt="Screenshot 2025-03-21 at 9 19 10 AM" src="https://github.com/user-attachments/assets/6c759f8c-5eb7-40e5-9c8a-51fd6c367100" />
 
 #### Marking a Site Point on Z-matrix Monomer B
 
@@ -103,5 +105,7 @@ H28 C21 1.1034 C22  109.5193   H21  -62.0416
 X21 H21 1.0000 C22   90.0000   C21  180.0000
 0 1
 ```
+
+<img width="794" alt="Screenshot 2025-03-21 at 9 21 31 AM" src="https://github.com/user-attachments/assets/0d1c2042-ca17-4621-aa45-efa8d51d1427" />
 
 And voila you have successfully made a dimer z-matrix by manipulating the coordinates which you can use to perform various PES.
