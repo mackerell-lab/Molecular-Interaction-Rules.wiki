@@ -1,5 +1,7 @@
 Hi! You would like to add and contribute a molecule to the database then this is the tutorial for you. In this tutorial we are going to add dithiolane to the MIR. For this tutorial please create a branch and an issue for your molecule and submit as a pull request (PR) when complete. 
 
+An demo Pull Request can be found here: https://github.com/mackerell-lab/Molecular-Interaction-Rules/pull/3. 
+
 ![image](https://github.com/user-attachments/assets/ac666ff6-c52d-4661-85ba-fddf40c0dcf0)
 
 #### Step 1: Smiles to Z-Matrix
@@ -33,6 +35,10 @@ def optimizer(zmatrix, name):
 optimize(zmatrix, 'dithiolane')
 
 ```
+
+The output is something like this:
+
+
 
 #### Step 2: Determine Functional Group Classification
 
@@ -89,6 +95,26 @@ class Dithiolane(object):
         }
 
         return monomer_a_species
+
+    def get_sulphur_hetereoatom(self):
+
+        zmatrix = '''\
+            S11
+            S12  S11  2.1492
+            C11  S12  1.8415    S11   94.9681
+            C12  C11  1.5287    S12  108.1008    S11  -28.2456
+            H11  C12  1.1043    C11  110.1289    S12  173.1128
+            H12  C12  1.1009    C11  109.8789    S12  -66.6192
+            C13  S11  1.8415    S12   94.9680    C11   -0.0003
+            H13  C13  1.1011    S11  106.2198    S12  148.9234
+            H14  C13  1.1009    S11  109.4742    S12  -92.8470
+            H15  C11  1.1011    S12  106.2199    S11 -148.9227
+            H16  C11  1.1009    S12  109.4741    S11   92.8477
+            X11  S11  1.0000    S12   90.0000    C11    0.0000
+        '''
+
+        atom_name = []
+        return textwrap.dedent(zmatrix), atom_name
 
     def get_monomer_a(self):
 
