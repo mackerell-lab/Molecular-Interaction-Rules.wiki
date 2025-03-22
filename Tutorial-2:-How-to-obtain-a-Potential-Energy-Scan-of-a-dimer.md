@@ -1,6 +1,6 @@
 Hello!
 
-In this tutorial you will learn how you can use the `MIR` package to perform a potential energy scan (PES) with `psi4`. Lets take our example of benzene pi-stack interaction using Hartree-Fock (HF).
+In this tutorial you will learn how to use the `MIR` package to perform a potential energy scan (PES) with `psi4`. This uses the example of the benzene pi-stack interaction using Hartree-Fock (HF).
 
 #### Step 1: Obtain the dimer z-matrix
 
@@ -49,9 +49,9 @@ H26  C26  1.0756 C25  120.0000 C21  180.0000
 
 #### Step 2: Run a Quantum Mechanical Potential Energy Scan
 
-We will be using `psi4` to perform the PES scan of the dimer interaction as they separate. For our lab, we have standard psi4 configurations that is good for our systems. Please check with your scientist as to what would be the ideal configurations for your work. 
+We will be using `psi4` to perform the PES scan of the dimer interaction as they separate. For our lab, a standard psi4 configurations that is good for our systems has been created. Please check with your system administrators as to what would be the ideal configurations for your local computing resources. 
 
-In summary, the code takes the energy of the dimer - the energy of the monomers.
+In summary, the code takes the potential energy of the dimer minus the sum of the potential energy of the monomers.
 
 ```python
 import psi4
@@ -123,4 +123,4 @@ if __name__ == '__main__':
   print ('Interaction Energies: %s' % interaction_energies) 
 ```
 
-For different levels of QM Theory and higher basis sets you might run into issues depending on the size of the molecule and how much computing power you have available. `MP2/aug-cc-pvdz` tends to be a little more demanding than other systems.
+For different levels of QM theory and large basis sets issues may be encountered depending on the size of the molecule and how much computing power and memory that available. `MP2/aug-cc-pvdz` is resource demanding for larger dimers.
