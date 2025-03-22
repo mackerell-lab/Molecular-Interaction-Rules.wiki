@@ -1,6 +1,6 @@
-Hi! You would like to add and contribute a molecule to the database then this is the tutorial for you. In this tutorial we are going to add dithiolane to the MIR. For this tutorial please create a branch and an issue for your molecule and submit as a pull request (PR) when complete. 
+How to add and contribute a molecule to the database. In this tutorial the molecule dithiolane will be added to the MIR. For this tutorial please create a branch and an issue for your molecule and submit as a pull request (PR) when complete. 
 
-An demo Pull Request can be found here: https://github.com/mackerell-lab/Molecular-Interaction-Rules/pull/3. 
+A demo Pull Request can be found here: https://github.com/mackerell-lab/Molecular-Interaction-Rules/pull/3. 
 
 ![image](https://github.com/user-attachments/assets/ac666ff6-c52d-4661-85ba-fddf40c0dcf0)
 
